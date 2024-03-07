@@ -33,7 +33,8 @@ $ sudo nvme list-ns --all /dev/nvme0n1
 Check NVMe Namespace Sharing (NMIC bit) is supported.
 
 ```shell
-sudo ./nvme id-ns /dev/nvme0 -n1
+$ sudo nvme id-ns -f /dev/nvme0 -n1 | grep nmic
+nmic    : 0x1
 ```
 
 ### Configure Namespace
