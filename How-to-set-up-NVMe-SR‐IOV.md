@@ -27,8 +27,35 @@ nvme0n1 259:1 0 2.9T 0 disk
 List namespace in the device.
 
 ```shell
-$ sudo ./nvme list-ns --all /dev/nvme0n1
+$ sudo nvme list-ns --all /dev/nvme0n1
 ```
+
+Allocate resources to the secondary controllers. The commands below are examples.
+
+- Allocate 2 VQs for secondary controller 1
+
+```shell
+$ sudo nvme virt-mgmt /dev/nvme1n1 -c 1 -r 0 -n 2
+```
+
+- Allocate 2 VIs for secondary controller 1.
+
+```shell
+$ sudo nvme virt-mgmt /dev/nvme1n1 -c 1 -r 1 -n 2
+```
+
+- Enable secondary controller 1.
+
+```shell
+$ sudo nvme virt-mgmt /dev/nvme1n1 -c -a 9
+```
+
+Check what VQ and VI mean.
+
+<img width="956" alt="image" src="https://github.com/yulistic/nvme-sriov/assets/3157832/c43d5e8c-42f7-4685-ba42-dd1ed5069b78">
+
+(Reference: https://nvmexpress.org/wp-content/uploads/NVMe_1.3_Webcast_June_28_2017.pdf)
+
 
 References:
 - https://stackoverflow.com/questions/65350988/how-to-setup-sr-iov-with-samsung-pm1733-1735-nvme-ssd
