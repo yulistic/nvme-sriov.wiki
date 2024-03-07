@@ -4,7 +4,7 @@ Device: Samsung PM1735
 
 Look for SRIOV related capability:
 ```shell
-lspci -vvv
+$ lspci -vvv
 Capabilities: [1e8 v1] Single Root I/O Virtualization (SR-IOV)
                 IOVCap: Migration- 10BitTagReq- Interrupt Message Number: 000
                 IOVCtl: Enable- Migration- Interrupt- MSE- ARIHierarchy+ 10BitTagReq-
@@ -14,6 +14,20 @@ Capabilities: [1e8 v1] Single Root I/O Virtualization (SR-IOV)
                 Supported Page Size: 00000553, System Page Size: 00000001
                 Region 0: Memory at 00000000ee818000 (64-bit, non-prefetchable)
                 VF Migration: offset: 00000000, BIR: 0
+```
+
+Check the name of the SSD device.
+
+```shell
+$ sudo lsblk
+...
+nvme0n1 259:1 0 2.9T 0 disk
+```
+
+List namespace in the device.
+
+```shell
+$ sudo ./nvme list-ns --all /dev/nvme0n1
 ```
 
 References:
