@@ -50,7 +50,7 @@ $ sudo nvme virt-mgmt /dev/nvme1n1 -c 1 -r 1 -n 2
 $ sudo nvme virt-mgmt /dev/nvme1n1 -c -a 9
 ```
 
-Check what VQ and VI mean.
+Look at the figure below to see what VQ and VI mean.
 
 <img width="956" alt="image" src="https://github.com/yulistic/nvme-sriov/assets/3157832/c43d5e8c-42f7-4685-ba42-dd1ed5069b78">
 
