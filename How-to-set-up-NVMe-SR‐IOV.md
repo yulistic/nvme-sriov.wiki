@@ -60,5 +60,6 @@ Look at the figure below to see what VQ and VI mean.
 References:
 - https://stackoverflow.com/questions/65350988/how-to-setup-sr-iov-with-samsung-pm1733-1735-nvme-ssd
 - https://www.h3platform.com/blog-detail/24?sort=latest&page=1
+- https://github.com/linux-nvme/nvme-cli/issues/1126
 
 
