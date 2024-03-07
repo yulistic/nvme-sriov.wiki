@@ -30,6 +30,12 @@ List namespace in the device.
 $ sudo nvme list-ns --all /dev/nvme0n1
 ```
 
+Check NVMe Namespace Sharing (NMIC bit) is supported.
+
+```shell
+sudo ./nvme id-ns /dev/nvme0 -n1
+```
+
 Allocate resources to the secondary controllers. The commands below are examples.
 
 - Allocate 2 VQs for secondary controller 1
