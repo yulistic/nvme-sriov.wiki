@@ -39,7 +39,7 @@ nmic    : 0x1
 
 ### Configure Namespace
 
-(TBD) Do we need it?
+(TBD) Do we need it? We only need one shared namespace for now.
 
 ### Configure VF (Secondary controller)
 
