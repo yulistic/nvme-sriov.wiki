@@ -36,6 +36,8 @@ Check NVMe Namespace Sharing (NMIC bit) is supported.
 sudo ./nvme id-ns /dev/nvme0 -n1
 ```
 
+### Configure VF
+
 Allocate resources to the secondary controllers. The commands below are examples.
 
 - Allocate 2 VQs for secondary controller 1
