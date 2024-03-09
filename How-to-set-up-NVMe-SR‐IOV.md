@@ -1,5 +1,11 @@
 Device: Samsung PM1735
 
+## Prerequisite
+
+`pci=realloc` should be added to kernel parameter.
+
+(`iommu` does not matter. Both `iommu=off` and `iommu=on` are successful.)
+
 ## Commands to look up the machine and device states
 
 Check the nvme devices.
