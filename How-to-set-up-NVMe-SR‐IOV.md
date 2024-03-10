@@ -59,7 +59,8 @@ nvme primary-ctrl-caps /dev/nvme0 | grep vifrsm
 
 ### Configure Namespace
 
-(TBD) Do we need it? We only need one shared namespace for now.
+(TBD) Do we need it? We only need one shared namespace for now. We used the
+default one.
 
 ### Configure VF (Secondary controller)
 
@@ -111,7 +112,7 @@ $ sudo nvme attach-ns /dev/nvme0 -n 1 -c 1,2
 ```
 
 
-Attach primary controller again. It will configure NVMe-oF interface.
+Attach primary controller if not attached.
 
 ```shell
 $ sudo nvme attach-ns /dev/nvme0 -n 1 -c 0x41
@@ -143,7 +144,7 @@ INFO: using host memory buffer for IO
 Hello world!
 ```
 
-Read the block using PF. (Check the correct device id with `lsblk`.)
+Read the first block via PF. (Check the correct device id with `lsblk`.)
 
 ```shell
 sudo dd if=/dev/nvme0n1 of=test.img bs=4096 count=1
@@ -151,14 +152,18 @@ vi test.img
 # Check the "Hello World!" message is in there.
 ```
 
+## ToDos
 
-## TODO
+- I couldn't use VF in the host with `nvme` driver. The driver fails to
+  initialize.
 
-- I didn't succeed using VF in the host with `nvme` driver.
+```shell
+# Dmesg error.
+nvme nvme3: Device not ready; aborting initialisation, CSTS=0x2
+```
 
 References:
-- https://stackoverflow.com/questions/65350988/how-to-setup-sr-iov-with-samsung-pm1733-1735-nvme-ssd
-- https://www.h3platform.com/blog-detail/24?sort=latest&page=1
-- https://github.com/linux-nvme/nvme-cli/issues/1126
 
-
+- (An example) https://stackoverflow.com/questions/65350988/how-to-setup-sr-iov-with-samsung-pm1733-1735-nvme-ssd
+- (Concept & mechanism) https://www.h3platform.com/blog-detail/24?sort=latest&page=1
+- (Very helpful information from pathfinders) https://github.com/linux-nvme/nvme-cli/issues/1126
