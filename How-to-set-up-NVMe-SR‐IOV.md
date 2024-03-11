@@ -78,14 +78,14 @@ controllers share one namespace.
 - Allocate 2 VQs for secondary controller 1
 
 ```shell
-$ sudo nvme virt-mgmt /dev/nvme1n1 -c1 -r0 -n2 -a8
+$ sudo nvme virt-mgmt /dev/nvme0n1 -c1 -r0 -n2 -a8
 success, Number of Controller Resources Modified (NRM):0x2
 ```
 
 - Allocate 2 VIs for secondary controller 1.
 
 ```shell
-$ sudo nvme virt-mgmt /dev/nvme1n1 -c1 -r1 -n2 -a8
+$ sudo nvme virt-mgmt /dev/nvme0n1 -c1 -r1 -n2 -a8
 success, Number of Controller Resources Modified (NRM):0x2
 ```
 
@@ -98,7 +98,7 @@ $ sudo sh -c "echo 2 > /sys/class/nvme/nvme0/device/sriov_numvfs"
 Enable secondary controller 1. (You can do the same for controller 2.)
 
 ```shell
-$ sudo nvme virt-mgmt /dev/nvme1n1 -c 1 -a 9
+$ sudo nvme virt-mgmt /dev/nvme0n1 -c 1 -a 9
 success, Number of Controller Resources Modified (NRM):0
 ```
 
