@@ -1,4 +1,8 @@
-Device: Samsung PM1735
+This document describes how to set the virtual functions of SR-IOV SSD. The physical function (PF) and virtual functions (VFs) is connected to the same namespace in this example.
+
+## Used device (SSD supporting SR-IOV and namespace sharing)
+
+Samsung PM1735
 
 ## Prerequisite
 
@@ -49,18 +53,17 @@ $ sudo nvme id-ns -f /dev/nvme0 -n1 | grep nmic
 nmic    : 0x1
 ```
 
-Check the max VQ and VI resources can be assigned to a secondary controller.
+Check the max VQ and VI resources that can be assigned to a secondary controller.
 
 ```shell
-nvme primary-ctrl-caps /dev/nvme0 | grep vqfrsm
-nvme primary-ctrl-caps /dev/nvme0 | grep vifrsm
+$ sudo nvme primary-ctrl-caps /dev/nvme0 | grep vqfrsm
+$ sudo nvme primary-ctrl-caps /dev/nvme0 | grep vifrsm
 ```
 
 
 ### Configure Namespace
 
-(TBD) Do we need it? We only need one shared namespace for now. We used the
-default one.
+(TBD) For now, we use one shared namespace, the default one. If separate namespaces are required, create a new one.
 
 ### Configure VF (Secondary controller)
 
