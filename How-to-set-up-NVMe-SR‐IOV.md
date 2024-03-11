@@ -1,8 +1,9 @@
 This document describes how to set the virtual functions of SR-IOV SSD. The physical function (PF) and virtual functions (VFs) is connected to the same namespace in this example.
 
-## Used device (SSD supporting SR-IOV and namespace sharing)
+## Used device
 
-Samsung PM1735
+Samsung PM1735  
+It supports SR-IOV and namespace sharing.
 
 ## Prerequisite
 
