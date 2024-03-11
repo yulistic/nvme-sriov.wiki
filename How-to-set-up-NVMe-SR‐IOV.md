@@ -7,11 +7,12 @@ It supports SR-IOV and namespace sharing.
 
 ## Prerequisite
 
-`pci=realloc` should be added to kernel parameter.
-
+- `pci=realloc` is added to the kernel parameter.  
 (`iommu` does not matter. Both `iommu=off` and `iommu=on` are successful.)
 
-## Commands to look up the machine and device states
+- [nvme-cli](https://github.com/linux-nvme/nvme-cli) is installed in the host machine.
+
+## Useful commands to look up the machine and device states
 
 Check the nvme devices.
 
@@ -61,6 +62,7 @@ $ sudo nvme primary-ctrl-caps /dev/nvme0 | grep vqfrsm
 $ sudo nvme primary-ctrl-caps /dev/nvme0 | grep vifrsm
 ```
 
+## Main setup
 
 ### Configure Namespace
 
@@ -87,16 +89,16 @@ $ sudo nvme virt-mgmt /dev/nvme1n1 -c1 -r1 -n2 -a8
 success, Number of Controller Resources Modified (NRM):0x2
 ```
 
-Set the number VF to 2.
+Set the number of VFs to 2.
 
 ```shell
 $ sudo sh -c "echo 2 > /sys/class/nvme/nvme0/device/sriov_numvfs"
 ```
 
-Enable secondary controller 1.
+Enable secondary controller 1. (You can do the same for controller 2.)
 
 ```shell
-$ sudo nvme virt-mgmt /dev/nvme1n1 -c -a 9
+$ sudo nvme virt-mgmt /dev/nvme1n1 -c 1 -a 9
 success, Number of Controller Resources Modified (NRM):0
 ```
 
@@ -115,8 +117,7 @@ Attach multiple controllers to the namespace. It requires Namespace Sharing
 $ sudo nvme attach-ns /dev/nvme0 -n 1 -c 1,2
 ```
 
-
-Attach primary controller if not attached.
+Attach the primary controller if not attached.
 
 ```shell
 $ sudo nvme attach-ns /dev/nvme0 -n 1 -c 0x41
@@ -124,7 +125,7 @@ $ sudo nvme attach-ns /dev/nvme0 -n 1 -c 0x41
 
 ## Test VF and PF can access the same namespace at the same time
 
-We will access VF using SPDK. Setup the SPDK library. If the PCIe address of a
+We will access VF using SPDK. Set up the SPDK library. If the PCIe address of a
 VF is `0000:d8:00.1`:
 
 ```shell
