@@ -157,7 +157,7 @@ vi test.img
 # Check the "Hello World!" message is in there.
 ```
 
-## ToDos
+## Troubleshooting
 
 - I couldn't use VF in the host with `nvme` driver. The driver fails to
   initialize.
@@ -167,7 +167,13 @@ vi test.img
 nvme nvme3: Device not ready; aborting initialisation, CSTS=0x2
 ```
 
-References:
+With the following kernel config, I was able to attach `nvme` driver to VFs.
+
+```shell
+GRUB_CMDLINE_LINUX_DEFAULT="nosplash intel_iommu=on iommu=pt pci=realloc nvme_core.multipath=N"
+```
+
+## References:
 
 - (An example) https://stackoverflow.com/questions/65350988/how-to-setup-sr-iov-with-samsung-pm1733-1735-nvme-ssd
 - (Concept & mechanism) https://www.h3platform.com/blog-detail/24?sort=latest&page=1
